@@ -41,6 +41,7 @@
 @import './patterns/resident-summary.css';
 @import './patterns/clinical-table.css';
 @import './patterns/clinical-detail.css';
+@import './patterns/ficha-clinica-referencia.css';
 @import './patterns/depth-canvas.css';
 @import './patterns/system-density.css';
 @import './patterns/nursing-module.css';
