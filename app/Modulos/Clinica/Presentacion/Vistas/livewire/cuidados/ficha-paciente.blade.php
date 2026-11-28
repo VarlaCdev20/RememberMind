@@ -49,6 +49,12 @@
     {{-- Solo se renderiza la pestaña activa: evita consultas, formularios y datos
          clínicos duplicados u ocultos pertenecientes a otras áreas. --}}
     @switch($tabActivo)
+        @case('datos')
+            @include('livewire.cuidados.ficha.tab-datos-personales')
+            @break
+        @case('notas')
+            @include('livewire.cuidados.ficha.tab-notas')
+            @break
         @case('signos')
             @include('livewire.cuidados.ficha.tab-signos')
             @break
