@@ -1,0 +1,150 @@
+/* Ficha clinica RememberMind: presentacion dual de la referencia (sin datos simulados).
+   Las superficies cambian con el tema institucional; los estados conservan su semantica. */
+.rm-ficha-detalles {
+    --rm-ficha-canvas: var(--rm-bg-app);
+    --rm-ficha-panel: var(--rm-surface);
+    --rm-ficha-panel-alt: var(--rm-surface-soft);
+    --rm-ficha-border: var(--rm-border);
+    --rm-ficha-ink: var(--rm-text-primary);
+    --rm-ficha-secondary: var(--rm-text-secondary);
+    --rm-ficha-plot-grid: color-mix(in srgb, var(--rm-text-secondary) 15%, transparent);
+    --rm-ficha-line-primary: var(--rm-success-strong);
+    --rm-ficha-line-secondary: var(--rm-info-strong);
+    --rm-ficha-line-caution: var(--rm-warning-strong);
+    color: var(--rm-ficha-ink);
+}
+:is(html.dark, html[data-theme="dark"]) .rm-ficha-detalles {
+    --rm-ficha-canvas: var(--rm-bg-app);
+    --rm-ficha-panel: var(--rm-surface);
+    --rm-ficha-panel-alt: var(--rm-surface-soft);
+    --rm-ficha-border: var(--rm-border);
+    --rm-ficha-ink: var(--rm-text-primary);
+    --rm-ficha-secondary: var(--rm-text-secondary);
+}
+.rm-ficha-detalles .rm-clinical-card,
+.rm-ficha-detalles .rm-chart-card,
+.rm-ficha-detalles .rm-clinical-resident-context {
+    background: var(--rm-ficha-panel);
+    border: 1px solid var(--rm-ficha-border);
+    color: var(--rm-ficha-ink);
+    box-shadow: var(--rm-shadow-sm);
+}
+.rm-ficha-detalles .rm-clinical-card {
+    min-width: 0;
+    border-radius: 14px;
+}
+.rm-ficha-detalles .rm-clinical-resident-context {
+    border-radius: 16px;
+}
+.rm-ficha-detalles .rm-clinical-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: .25rem;
+    overflow-x: auto;
+    padding: .25rem .125rem;
+    border: 0;
+    border-bottom: 1px solid var(--rm-ficha-border);
+    border-radius: 0;
+    background: transparent;
+    scrollbar-width: thin;
+}
+.rm-ficha-detalles .rm-clinical-tabs > button {
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    min-height: 42px;
+    padding: .55rem .75rem;
+    flex: 0 0 auto;
+    font-size: .77rem;
+    white-space: nowrap;
+    background: transparent;
+    color: var(--rm-ficha-secondary);
+}
+.rm-ficha-detalles .rm-clinical-tabs > button[aria-current="page"] {
+    color: var(--rm-action-primary-ink);
+    background: color-mix(in srgb, var(--rm-action-primary-soft) 42%, transparent);
+    border-bottom-color: var(--rm-action-primary);
+    box-shadow: none;
+}
+.rm-ficha-detalles .rm-clinical-tabs > button:hover {
+    color: var(--rm-ficha-ink);
+    background: var(--rm-ficha-panel-alt);
+}
+.rm-ficha-detalles .rm-ficha-reference-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: .85rem;
+}
+.rm-ficha-detalles .rm-ficha-reference-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--rm-ficha-border);
+    border-radius: 14px;
+    background: var(--rm-ficha-panel);
+    color: var(--rm-ficha-ink);
+}
+.rm-ficha-detalles .rm-ficha-reference-card h3 {
+    font-weight: 700;
+    font-size: .95rem;
+    margin-bottom: .8rem;
+}
+.rm-ficha-detalles .rm-ficha-reference-dl {
+    display: grid;
+    gap: 0;
+}
+.rm-ficha-detalles .rm-ficha-reference-dl > div {
+    display: grid;
+    grid-template-columns: minmax(100px,43%) minmax(0,1fr);
+    column-gap: .75rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--rm-ficha-border);
+    font-size: .82rem;
+}
+.rm-ficha-detalles .rm-ficha-reference-dl > div:last-child { border-bottom: 0; }
+.rm-ficha-detalles .rm-ficha-reference-dl dt { color: var(--rm-ficha-secondary); }
+.rm-ficha-detalles .rm-ficha-reference-dl dd { color: var(--rm-ficha-ink); font-weight: 600; overflow-wrap: anywhere; }
+.rm-ficha-detalles .rm-ficha-reference-note {
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--rm-ficha-border);
+}
+.rm-ficha-detalles .rm-ficha-reference-note:last-child { border-bottom: 0; }
+.rm-ficha-detalles .rm-ficha-reference-muted { color: var(--rm-ficha-secondary); }
+.rm-ficha-detalles .rm-ficha-reference-heading {
+    font-size: 1rem;
+    font-weight: 750;
+    margin: 0 0 .85rem;
+    color: var(--rm-ficha-ink);
+}
+.rm-ficha-detalles .rm-ficha-reference-table { width: 100%; border-collapse: collapse; text-align: left; }
+.rm-ficha-detalles .rm-ficha-reference-table th,
+.rm-ficha-detalles .rm-ficha-reference-table td {
+    padding: .6rem .75rem;
+    border-bottom: 1px solid var(--rm-ficha-border);
+    font-size: .78rem;
+    vertical-align: top;
+}
+.rm-ficha-detalles .rm-ficha-reference-table th {
+    font-size: .7rem;
+    color: var(--rm-ficha-secondary);
+    font-weight: 700;
+}
+.rm-ficha-detalles .rm-ficha-reference-empty {
+    padding: 1.1rem;
+    color: var(--rm-ficha-secondary);
+    border: 1px dashed var(--rm-ficha-border);
+    border-radius: 12px;
+    font-size: .85rem;
+}
+@media (max-width: 1023px) {
+    .rm-ficha-detalles .rm-ficha-reference-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 639px) {
+    .rm-ficha-detalles .rm-ficha-reference-grid { grid-template-columns: minmax(0,1fr); }
+    .rm-ficha-detalles .rm-clinical-tabs > button { padding: .55rem .65rem; }
+    .rm-ficha-detalles .rm-ficha-reference-dl > div { grid-template-columns: minmax(90px,40%) minmax(0,1fr); }
+}
+@media print {
+    .rm-ficha-detalles .rm-clinical-tabs,
+    .rm-ficha-detalles button { display:none !important; }
+    .rm-ficha-detalles .rm-ficha-reference-card { break-inside: avoid; box-shadow:none; }
+}

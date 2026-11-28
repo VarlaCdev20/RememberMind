@@ -196,7 +196,7 @@
                 :aria-current="activeTab === 'resumen' ? 'page' : null"
                 class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0">
             <i class="ph-bold ph-clipboard-text text-sm"></i>
-            <span>Resumen clínico</span>
+            <span>Resumen</span>
         </button>
 
         {{-- 2. Evolución --}}
@@ -206,8 +206,18 @@
                 :aria-current="activeTab === 'seguimiento' ? 'page' : null"
                 class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0">
             <i class="ph-bold ph-chart-line-up text-sm"></i>
-            <span>Evolución</span>
+            <span>Evolución clínica</span>
             <span class="hidden">Seguimiento</span>
+        </button>
+
+        {{-- Datos personales: ficha institucional basada en registros reales. --}}
+        <button type="button"
+                @click="activeTab = 'datos'; $wire.cambiarTab('datos')"
+                :class="activeTab === 'datos' ? 'border-b-2 border-[var(--rm-action-primary)] text-[var(--rm-action-primary)] font-bold bg-[var(--rm-surface)]' : 'text-[var(--rm-text-body)] hover:text-[var(--rm-text-primary)]'"
+                :aria-current="activeTab === 'datos' ? 'page' : null"
+                class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0">
+            <i class="ph-bold ph-user-circle text-sm"></i>
+            <span>Datos personales</span>
         </button>
 
         {{-- 3. Signos vitales --}}
@@ -248,7 +258,7 @@
                 :aria-current="(activeTab === 'eventos' || activeTab === 'alertas') ? 'page' : null"
                 class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0 cursor-pointer">
             <i class="ph-bold ph-shield-warning text-sm"></i>
-            <span>Eventos clínicos</span>
+            <span>Eventos</span>
             <span class="sr-only">Alertas</span>
         </button>
 
@@ -271,6 +281,15 @@
                 class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0 cursor-pointer">
             <i class="ph-bold ph-folder text-sm"></i>
             <span>Documentos</span>
+        </button>
+        {{-- Notas de evolucion: solo registros persistidos. --}}
+        <button type="button"
+                @click="activeTab = 'notas'; $wire.cambiarTab('notas')"
+                :class="activeTab === 'notas' ? 'border-b-2 border-[var(--rm-action-primary)] text-[var(--rm-action-primary)] font-bold bg-[var(--rm-surface)]' : 'text-[var(--rm-text-body)] hover:text-[var(--rm-text-primary)]'"
+                :aria-current="activeTab === 'notas' ? 'page' : null"
+                class="flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 transition whitespace-nowrap shrink-0">
+            <i class="ph-bold ph-note-pencil text-sm"></i>
+            <span>Notas</span>
         </button>
     </div>
 
